@@ -1,4 +1,4 @@
-# 🧠 Binding Isotherm Analysis Wiki
+# Binding Isotherm Analysis Wiki
 
 Welcome to the wiki for the **Binding Isotherm Analysis Tool**.
 
