@@ -14,5 +14,4 @@ Use the links below to navigate:
 - [Configuration Guide](Configuration_Guide)
 - [Input Format and File Structure](Input_and_File_Structure)
 - [CLI Usage and Flags](CLI_Usage_and_Flags)
-- [Google Colab Integration](Google_Colab_Integration.md)
-- [Reproducibility Guide](Reproducibility_Guide.md)
+- [Google Colab Integration](Google_Colab_Integration)
