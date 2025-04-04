@@ -1,4 +1,4 @@
-# 🧪 Residual Diagnostics
+# Residual Diagnostics
 
 This section describes the statistical tests used to evaluate the quality of model fits.
 
