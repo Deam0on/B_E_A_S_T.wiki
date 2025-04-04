@@ -1,4 +1,4 @@
-# 📊 Metrics and Evaluation
+# Metrics and Evaluation
 
 ## Fit Quality
 
