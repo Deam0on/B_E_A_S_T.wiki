@@ -8,12 +8,12 @@ Use the links below to navigate:
 
 ## Documentation Index
 
-- [Binding Models and Theory](Binding_Models_and_Theory.md)
-- [Residual Diagnostics](Residual_Diagnostics.md)
-- [Metrics and Evaluation](Metrics_and_Evaluation.md)
-- [Configuration Guide](Configuration_Guide.md)
-- [Input Format and File Structure](Input_and_File_Structure.md)
-- [CLI Usage and Flags](CLI_Usage_and_Flags.md)
-- [Unit Testing and Validation](Unit_Testing_and_Validation.md)
+- [Binding Models and Theory](Binding_Models_and_Theory)
+- [Residual Diagnostics](Residual_Diagnostics)
+- [Metrics and Evaluation](Metrics_and_Evaluation)
+- [Configuration Guide](Configuration_Guide)
+- [Input Format and File Structure](Input_and_File_Structure)
+- [CLI Usage and Flags](CLI_Usage_and_Flags)
+- [Unit Testing and Validation](Unit_Testing_and_Validation)
 - [Google Colab Integration](Google_Colab_Integration.md)
 - [Reproducibility Guide](Reproducibility_Guide.md)
