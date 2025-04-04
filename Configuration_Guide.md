@@ -1,4 +1,4 @@
-# ⚙️ Configuration Guide
+# Configuration Guide
 
 The `config.yaml` file allows full control over:
 
