@@ -26,14 +26,29 @@ Compares the residual zero-crossing behavior to white noise for additional insig
 
 ---
 
-## Residual Normalization Options
+# Residual Diagnostics and Normalization
 
-Residuals are optionally normalized to allow comparison across models and experiments. Two modes are available:
+## Overview
 
-- **Local normalization**: Each residual is scaled by the Δδ range of the current file.
-- **Global normalization**: All residuals in the batch are scaled using the maximum Δδ across all files.
+After each model fit, the tool performs statistical analysis on residuals to determine if they exhibit autocorrelation, non-randomness, or deviation from expected Gaussian behavior.
 
-Use the `--global_norm` flag to enable batch-wide scaling.
+## Standard Tests
+
+- **Ljung-Box**: Tests for autocorrelation
+- **Breusch-Godfrey or White's**: Serial correlation or heteroscedasticity
+- **Ramsey RESET**: Non-linearity or omitted variables
+- **Cook’s Distance**: Influence of individual points
+- **Skewness / Kurtosis / Normality**: Deviation from normal residuals
+
+## Custom Residual Pattern Test
+
+To improve sensitivity for detecting correlation or trends in residuals, a custom test is implemented that analyzes:
+
+- 1st-order differences (trend strength)
+- 2nd-order differences (curvature)
+- Sign change ratio (randomness)
+
+If residuals are too flat, too smooth, or overly structured, the test flags them.
  ---
 
 [Return to Main Wiki](https://github.com/Deam0on/mysak_delta_iso/wiki)
