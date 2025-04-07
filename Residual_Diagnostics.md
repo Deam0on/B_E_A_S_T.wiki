@@ -1,142 +1,101 @@
+# Residual Diagnostics – Interpretation Guide
 
-# Residual Diagnostics — Test Interpretations
-
-This document describes the statistical and custom residual diagnostic tests used in this tool, with guidance on what each test detects and how to interpret the results.
-
----
-
-## Standard Residual Diagnostics
-
-### 1. Ljung-Box Test
-**Type of correlation tested**: Autocorrelation at multiple lags.
-
-**Description**:  
-Checks whether a group of autocorrelations differs from zero. Useful for identifying trend-like or repetitive patterns.
-
-**Interpretation**:  
-- **p < 0.05** → Autocorrelation present. Residuals may be structured.  
-- **p ≥ 0.05** → Residuals likely resemble white noise.
+This guide explains each diagnostic test used in residual analysis of NMR binding isotherms. It outlines what type of correlation or behavior each test detects and how to interpret the results.
 
 ---
 
-### 2. Breusch-Godfrey (or White's) Test
-**Type of correlation tested**: Serial correlation or heteroscedasticity.
+## Statistical Residual Tests
 
-**Description**:  
-Detects higher-order autocorrelation and/or non-constant variance in residuals.
+### Ljung-Box Test
 
-**Interpretation**:  
-- **p < 0.05** → Residuals likely exhibit correlation or non-uniform variance.  
-- **p ≥ 0.05** → Residuals are likely random.
+**Type of Correlation**: Detects general autocorrelation (lag-based dependence) in residuals.
+
+**Description**: This test evaluates whether any group of autocorrelations at multiple lags is significantly different from zero. It is ideal for catching general patterns of dependency in residuals. A **p-value < 0.05** typically indicates significant autocorrelation, suggesting the model may not fully explain systematic trends in the data.
 
 ---
 
-### 3. Ramsey RESET Test
-**Type of correlation tested**: Model misspecification.
+### Breusch-Godfrey Test
 
-**Description**:  
-Tests whether nonlinear terms (powers of predictions) improve the fit. Detects omitted variables or wrong model form.
+**Type of Correlation**: Serial correlation in residuals across multiple lags.
 
-**Interpretation**:  
-- **p < 0.05** → Model may be mis-specified. Try a different form.  
-- **p ≥ 0.05** → No evidence of structural problems.
+**Description**: Useful for detecting higher-order autocorrelation, especially in models where residuals may depend on more than just their immediate past value. A **low p-value** indicates correlated residuals and potential model misspecification.
 
 ---
 
-### 4. Cook’s Distance
-**Type of structure tested**: Influential outliers.
+### White’s Test (Fallback)
 
-**Description**:  
-Measures the influence of individual data points on the overall regression. Larger values mean higher leverage.
+**Type of Correlation**: Heteroscedasticity (non-constant variance in residuals).
 
-**Interpretation**:  
-- **max > 4/n** → Outliers that may distort results.  
-- **max ≤ 4/n** → No problematic outliers.
+**Description**: Though not a direct correlation test, White's test checks if residual variance depends on input variables, which can distort autocorrelation checks. It's used as a fallback if Breusch-Godfrey fails.
 
 ---
 
-### 5. Normality Check (Skewness, Kurtosis, Z-score)
-**Type of structure tested**: Gaussianity of residuals.
+### Ramsey RESET Test
 
-**Description**:  
-Evaluates whether residuals resemble a normal distribution.
+**Type of Correlation**: Structural misspecification or omitted nonlinearities.
 
-**Interpretation**:  
-- **Skew ≈ 0, Kurtosis ≈ 0, Z-scores < 3** → Residuals likely normal.  
-- **Extreme values** → Residuals might have heavy tails or asymmetry.
+**Description**: The RESET test checks if the model misses key nonlinear terms or interactions. A failed test implies your model may be too simple and that nonlinear terms could improve the fit.
 
 ---
 
-### 6. Zero-Crossing Test
-**Type of structure tested**: Residual sign randomness.
+### Cook's Distance
 
-**Description**:  
-Compares number of sign changes to white noise benchmark.
+**Type of Correlation**: Influence of individual data points on the fit.
 
-**Interpretation**:  
-- **Similarity > 90%** → Likely random behavior.  
-- **Similarity < 80%** → Possible structural pattern.
+**Description**: While not directly a correlation measure, Cook’s Distance indicates whether individual points unduly influence the regression. A high value (especially above `4/n`) suggests the point might be an outlier or leverage point skewing your fit.
 
 ---
 
-## Custom Composite Residual Tests
+### Normality Check (Skewness/Kurtosis)
 
-### 1. Lag-1 Pearson Correlation
-**Type of correlation tested**: Linear autocorrelation.
+**Type of Correlation**: Shape analysis of residual distribution.
 
-**Description**:  
-Detects simple linear relationships between consecutive residuals.
-
-**Interpretation**:  
-- **|r| > 0.3** → Suggests autocorrelation.  
-- **|r| ≤ 0.3** → No strong linear correlation.
+**Description**: Evaluates whether residuals are normally distributed. Deviations in skewness or kurtosis can suggest the presence of systematic error, unmodeled structure, or outliers. The presence of heavy tails or asymmetry might reflect model mismatch or data preprocessing issues.
 
 ---
 
-### 2. Lag-1 Spearman Correlation
-**Type of correlation tested**: Monotonic trends.
+## Composite Residual Correlation Test
 
-**Description**:  
-Captures monotonic (not necessarily linear) relationships in residual order.
+This test uses multiple sub-metrics to assess different aspects of non-random behavior:
 
-**Interpretation**:  
-- **|ρ| > 0.3** → Residuals likely non-random.  
-- **|ρ| ≤ 0.3** → Residuals appear independent.
+### Lag-1 Pearson Correlation
 
----
+**Type of Correlation**: Linear autocorrelation between consecutive residuals.
 
-### 3. Spectral Energy Ratio
-**Type of correlation tested**: Low-frequency dominance.
-
-**Description**:  
-Detects if residual energy is concentrated in slow-changing (trend-like) components.
-
-**Interpretation**:  
-- **> 25%** in low frequencies → Drift or trend present.  
-- **≤ 25%** → Residuals resemble white noise.
+**Description**: Captures first-order linear dependencies. If residual(i) tends to predict residual(i+1), this test detects it. Correlation coefficients > 0.3 suggest mild to strong linear autocorrelation.
 
 ---
 
-### 4. Rolling Window R²
-**Type of correlation tested**: Local linear trends.
+### Lag-1 Spearman Correlation
 
-**Description**:  
-Measures how linear small segments of the residuals are.
+**Type of Correlation**: Monotonic, possibly nonlinear trend between consecutive residuals.
 
-**Interpretation**:  
-- **Avg R² > 0.3** → Persistent pattern across segments.  
-- **≤ 0.3** → Segments appear random.
+**Description**: Similar to Pearson, but captures rank-order monotonic relationships. Useful for identifying residual patterns that rise or fall in consistent order, even if not linear.
 
 ---
 
-### 5. Runs Test Ratio
-**Type of structure tested**: Expected sign changes.
+### Spectral Energy Ratio
 
-**Description**:  
-Assesses whether the sequence of residual signs switches randomly.
+**Type of Correlation**: Frequency-domain periodicity or slow-trend bias.
 
-**Interpretation**:  
-- **< 0.7 or > 1.3** → Residuals exhibit clustering or over-alternation.  
-- **≈ 1.0** → Matches expected randomness.
+**Description**: Measures how much of the residual energy is contained in low frequencies. High ratios (> 25%) indicate that the residuals contain slow-changing or periodic components — a sign of systematic modeling error.
 
 ---
+
+### Rolling R²
+
+**Type of Correlation**: Local trend stability in residuals.
+
+**Description**: Computes the goodness-of-fit for a linear trend inside moving windows. High average R² (> 0.3) means consistent short-term linear patterns exist — the opposite of white noise.
+
+---
+
+### Runs Test Ratio
+
+**Type of Correlation**: Sign change irregularity.
+
+**Description**: Checks whether the residuals change sign too frequently or not enough compared to expected behavior. Too few or too many runs (sign changes) implies systematic non-randomness in residual polarity — potentially missed trends or oscillations.
+
+---
+
+Use these diagnostics together to interpret the quality and randomness of your residuals. High confidence in uncorrelated residuals strengthens the validity of model parameters.
