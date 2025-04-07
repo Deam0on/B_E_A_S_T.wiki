@@ -1,54 +1,142 @@
-# Residual Diagnostics
 
-This section describes the statistical tests used to evaluate the quality of model fits.
+# Residual Diagnostics — Test Interpretations
 
-## Autocorrelation Tests
-
-- **Ljung–Box test**: Tests if residuals are independently distributed.
-- **Breusch–Godfrey test** (or **White's test** fallback): Detects serial correlation or heteroscedasticity.
-
-## Model Specification
-
-- **Ramsey RESET test**: Detects functional form misspecification.
-
-## Outlier Detection
-
-- **Cook’s Distance**: Identifies influential data points.
-
-## Normality Checks
-
-- **Skewness & Kurtosis**: Describes shape of residual distribution.
-- **D’Agostino’s test**: Normality test based on skew and kurtosis.
-
-## Zero-Crossing Noise Test
-
-Compares the residual zero-crossing behavior to white noise for additional insight into residual randomness.
+This document describes the statistical and custom residual diagnostic tests used in this tool, with guidance on what each test detects and how to interpret the results.
 
 ---
 
-# Residual Diagnostics and Normalization
+## Standard Residual Diagnostics
 
-## Overview
+### 1. Ljung-Box Test
+**Type of correlation tested**: Autocorrelation at multiple lags.
 
-After each model fit, the tool performs statistical analysis on residuals to determine if they exhibit autocorrelation, non-randomness, or deviation from expected Gaussian behavior.
+**Description**:  
+Checks whether a group of autocorrelations differs from zero. Useful for identifying trend-like or repetitive patterns.
 
-## Standard Tests
+**Interpretation**:  
+- **p < 0.05** → Autocorrelation present. Residuals may be structured.  
+- **p ≥ 0.05** → Residuals likely resemble white noise.
 
-- **Ljung-Box**: Tests for autocorrelation
-- **Breusch-Godfrey or White's**: Serial correlation or heteroscedasticity
-- **Ramsey RESET**: Non-linearity or omitted variables
-- **Cook’s Distance**: Influence of individual points
-- **Skewness / Kurtosis / Normality**: Deviation from normal residuals
+---
 
-## Custom Residual Pattern Test
+### 2. Breusch-Godfrey (or White's) Test
+**Type of correlation tested**: Serial correlation or heteroscedasticity.
 
-To improve sensitivity for detecting correlation or trends in residuals, a custom test is implemented that analyzes:
+**Description**:  
+Detects higher-order autocorrelation and/or non-constant variance in residuals.
 
-- 1st-order differences (trend strength)
-- 2nd-order differences (curvature)
-- Sign change ratio (randomness)
+**Interpretation**:  
+- **p < 0.05** → Residuals likely exhibit correlation or non-uniform variance.  
+- **p ≥ 0.05** → Residuals are likely random.
 
-If residuals are too flat, too smooth, or overly structured, the test flags them.
- ---
+---
 
-[Return to Main Wiki](https://github.com/Deam0on/mysak_delta_iso/wiki)
+### 3. Ramsey RESET Test
+**Type of correlation tested**: Model misspecification.
+
+**Description**:  
+Tests whether nonlinear terms (powers of predictions) improve the fit. Detects omitted variables or wrong model form.
+
+**Interpretation**:  
+- **p < 0.05** → Model may be mis-specified. Try a different form.  
+- **p ≥ 0.05** → No evidence of structural problems.
+
+---
+
+### 4. Cook’s Distance
+**Type of structure tested**: Influential outliers.
+
+**Description**:  
+Measures the influence of individual data points on the overall regression. Larger values mean higher leverage.
+
+**Interpretation**:  
+- **max > 4/n** → Outliers that may distort results.  
+- **max ≤ 4/n** → No problematic outliers.
+
+---
+
+### 5. Normality Check (Skewness, Kurtosis, Z-score)
+**Type of structure tested**: Gaussianity of residuals.
+
+**Description**:  
+Evaluates whether residuals resemble a normal distribution.
+
+**Interpretation**:  
+- **Skew ≈ 0, Kurtosis ≈ 0, Z-scores < 3** → Residuals likely normal.  
+- **Extreme values** → Residuals might have heavy tails or asymmetry.
+
+---
+
+### 6. Zero-Crossing Test
+**Type of structure tested**: Residual sign randomness.
+
+**Description**:  
+Compares number of sign changes to white noise benchmark.
+
+**Interpretation**:  
+- **Similarity > 90%** → Likely random behavior.  
+- **Similarity < 80%** → Possible structural pattern.
+
+---
+
+## Custom Composite Residual Tests
+
+### 1. Lag-1 Pearson Correlation
+**Type of correlation tested**: Linear autocorrelation.
+
+**Description**:  
+Detects simple linear relationships between consecutive residuals.
+
+**Interpretation**:  
+- **|r| > 0.3** → Suggests autocorrelation.  
+- **|r| ≤ 0.3** → No strong linear correlation.
+
+---
+
+### 2. Lag-1 Spearman Correlation
+**Type of correlation tested**: Monotonic trends.
+
+**Description**:  
+Captures monotonic (not necessarily linear) relationships in residual order.
+
+**Interpretation**:  
+- **|ρ| > 0.3** → Residuals likely non-random.  
+- **|ρ| ≤ 0.3** → Residuals appear independent.
+
+---
+
+### 3. Spectral Energy Ratio
+**Type of correlation tested**: Low-frequency dominance.
+
+**Description**:  
+Detects if residual energy is concentrated in slow-changing (trend-like) components.
+
+**Interpretation**:  
+- **> 25%** in low frequencies → Drift or trend present.  
+- **≤ 25%** → Residuals resemble white noise.
+
+---
+
+### 4. Rolling Window R²
+**Type of correlation tested**: Local linear trends.
+
+**Description**:  
+Measures how linear small segments of the residuals are.
+
+**Interpretation**:  
+- **Avg R² > 0.3** → Persistent pattern across segments.  
+- **≤ 0.3** → Segments appear random.
+
+---
+
+### 5. Runs Test Ratio
+**Type of structure tested**: Expected sign changes.
+
+**Description**:  
+Assesses whether the sequence of residual signs switches randomly.
+
+**Interpretation**:  
+- **< 0.7 or > 1.3** → Residuals exhibit clustering or over-alternation.  
+- **≈ 1.0** → Matches expected randomness.
+
+---
