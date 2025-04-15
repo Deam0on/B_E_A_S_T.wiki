@@ -9,14 +9,13 @@ This page documents the mathematical foundation and model definitions used in th
 - $H_0$: Total concentration of host  
 - $G_0$: Total concentration of guest  
 - $H_\text{free}, G_\text{free}$: Free (unbound) host and guest concentrations  
-- $K_{HG}$: Association constant of 1:1 binding  
-- $K_{HG_2}$: Association constant of second binding in 1:2 model  
-- $K_{H_2G}$: Association constant for H₂G complex  
-- $K_{H_2}$: Dimerization constant of host  
+- $K_{HG}$: Association constant of $HG$ complex
+- $K_{HG_2}$: Association constant of $HG_{2}$ complex
+- $K_{H_2G}$: Association constant for $H_{2}G$ complex  
+- $K_{H_2}$: Dimerization constant of $H_{2}$ host dimer  
 - $\delta_\text{obs}$: Observed chemical shift  
 - $\delta_\text{free}$: Chemical shift of free species  
-- $\delta_\infty$: Limiting shift(s) of bound species  
-- $\Delta \delta = \delta_\text{obs} - \delta_\text{obs}(H_0 = 0)$: Normalized observed shift  
+- $\delta_\Delta$: Limiting shift(s) of bound species  
 
 ---
 
@@ -37,7 +36,7 @@ $$
 #### Observed shift
 
 $$
-\delta_\text{obs} = \delta_\text{free} \cdot \frac{[HG] - G_0}{G_0} + \delta_{\infty, \mathrm{HG}} \cdot \frac{[HG]}{G_0}
+\delta_\text{obs} = \delta_\text{free} \cdot \frac{[HG] - G_0}{G_0} + \delta_{\Delta, \mathrm{HG}} \cdot \frac{[HG]}{G_0}
 $$
 
 The 1:1 binding model describes a simple equilibrium in which one molecule of a host (H) binds to one molecule of a guest (G) to form a complex (HG). The equilibrium is governed by the association constant $K_{\mathrm{HG}}$, which quantifies the affinity of the host for the guest. The free concentration of the complex is determined using a quadratic equation derived from mass balance and equilibrium expressions. Specifically, the equation accounts for the total initial concentrations of host and guest and the contribution of the binding affinity, ensuring the correct allocation of species in solution. To determine the observed chemical shift, the fraction of bound species is computed and used to interpolate between the chemical shifts of the free and bound states.
@@ -78,8 +77,8 @@ $$
 
 $$
 \delta_\text{obs} = \frac{
-\delta_{\infty, \mathrm{HG}} \cdot G_0 \cdot K_{HG} \cdot G_\text{free} + 
-\delta_{\infty, \mathrm{HG2}} \cdot G_0 \cdot K_{HG} \cdot K_{HG_2} \cdot G_\text{free}^2
+\delta_{\Delta, \mathrm{HG}} \cdot G_0 \cdot K_{HG} \cdot G_\text{free} + 
+\delta_{\Delta, \mathrm{HG2}} \cdot G_0 \cdot K_{HG} \cdot K_{HG_2} \cdot G_\text{free}^2
 }{
 1 + K_{HG} \cdot G_\text{free} + K_{HG} \cdot K_{HG_2} \cdot G_\text{free}^2
 }
@@ -123,8 +122,8 @@ $$
 
 $$
 \delta_\text{obs} = \frac{
-\delta_{\infty, \mathrm{HG}} \cdot G_0 \cdot K_{HG} \cdot H_\text{free} + 
-2 \cdot \delta_{\infty, \mathrm{H2G}} \cdot G_0 \cdot K_{HG} \cdot K_{H_2G} \cdot H_\text{free}^2
+\delta_{\Delta, \mathrm{HG}} \cdot G_0 \cdot K_{HG} \cdot H_\text{free} + 
+2 \cdot \delta_{\Delta, \mathrm{H2G}} \cdot G_0 \cdot K_{HG} \cdot K_{H_2G} \cdot H_\text{free}^2
 }{
 G_0 \cdot \left(1 + K_{HG} \cdot H_\text{free} + K_{HG} \cdot K_{H_2G} \cdot H_\text{free}^2\right)
 }
@@ -157,8 +156,8 @@ $$
 
 $$
 \delta_\text{obs} = \frac{
-\delta_{\infty, \mathrm{H2}} \cdot \frac{G_0}{1 + K_{HG} \cdot H_\text{free}} +
-\delta_{\infty, \mathrm{HG}} \cdot K_{HG} \cdot H_\text{free} \cdot G_0
+\delta_{\Delta, \mathrm{H2}} \cdot \frac{G_0}{1 + K_{HG} \cdot H_\text{free}} +
+\delta_{\Delta, \mathrm{HG}} \cdot K_{HG} \cdot H_\text{free} \cdot G_0
 }{
 \frac{G_0}{1 + K_{HG} \cdot H_\text{free}} +
 K_{HG} \cdot H_\text{free} \cdot G_0
@@ -197,9 +196,9 @@ $$
 
 $$
 \delta_\text{obs} = \frac{
-\delta_{\infty, \mathrm{H2}} \cdot K_{H_2} \cdot H_\text{free}^2 +
-\delta_{\infty, \mathrm{HG}} \cdot K_{HG} \cdot H_\text{free} \cdot G_\text{free} +
-\delta_{\infty, \mathrm{H2G}} \cdot K_{H_2G} \cdot K_{H_2} \cdot H_\text{free}^2 \cdot G_\text{free}
+\delta_{\Delta, \mathrm{H2}} \cdot K_{H_2} \cdot H_\text{free}^2 +
+\delta_{\Delta, \mathrm{HG}} \cdot K_{HG} \cdot H_\text{free} \cdot G_\text{free} +
+\delta_{\Delta, \mathrm{H2G}} \cdot K_{H_2G} \cdot K_{H_2} \cdot H_\text{free}^2 \cdot G_\text{free}
 }{
 K_{H_2} \cdot H_\text{free}^2 +
 K_{HG} \cdot H_\text{free} \cdot G_\text{free} +
