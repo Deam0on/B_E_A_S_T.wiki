@@ -31,7 +31,7 @@ $$
 #### Complex concentration
 
 $$
-[HG] = \frac{1}{2} \left( H_0 + G_0 + \frac{1}{K_{HG}} - \sqrt{(H_0 + G_0 + \frac{1}{K_{HG}})^2 - 4 H_0 G_0} \right)
+[HG] = \frac{1}{2} \left( H_0 + G_0 + \frac{1}{K_{HG}} - \sqrt{(H_0 + G_0 + \frac{1}{K_{HG}})^2 - 4 \cdot H_0 \cdot G_0} \right)
 $$
 
 #### Observed shift
@@ -41,7 +41,6 @@ $$
 $$
 
 The 1:1 binding model describes a simple equilibrium in which one molecule of a host (H) binds to one molecule of a guest (G) to form a complex (HG). The equilibrium is governed by the association constant $K_{\mathrm{HG}}$, which quantifies the affinity of the host for the guest. The free concentration of the complex is determined using a quadratic equation derived from mass balance and equilibrium expressions. Specifically, the equation accounts for the total initial concentrations of host and guest and the contribution of the binding affinity, ensuring the correct allocation of species in solution. To determine the observed chemical shift, the fraction of bound species is computed and used to interpolate between the chemical shifts of the free and bound states.
-
 
 ---
 
@@ -66,9 +65,9 @@ with:
 
 $$
 \begin{align*}
-a &= K_{HG} K_{HG_2} \\
-b &= K_{HG} (2K_{HG_2} H_0 - K_{HG_2} G_0 + 1) \\
-c &= K_{HG}(H_0 - G_0) + 1 \\
+a &= K_{HG} \cdot K_{HG_2} \\
+b &= K_{HG} \cdot (2 \cdot K_{HG_2} \cdot H_0 - K_{HG_2} \cdot G_0 + 1) \\
+c &= K_{HG} \cdot (H_0 - G_0) + 1 \\
 d &= -G_0
 \end{align*}
 $$
@@ -79,10 +78,10 @@ $$
 
 $$
 \delta_\text{obs} = \frac{
-\\delta_{\infty, \mathrm{HG}} \cdot G_0 K_{HG} G_\text{free} + 
-\delta_{\infty, \mathrm{HG2}} \cdot G_0 K_{HG} K_{HG_2} G_\text{free}^2
+\delta_{\infty, \mathrm{HG}} \cdot G_0 \cdot K_{HG} \cdot G_\text{free} + 
+\delta_{\infty, \mathrm{HG2}} \cdot G_0 \cdot K_{HG} \cdot K_{HG_2} \cdot G_\text{free}^2
 }{
-1 + K_{HG} G_\text{free} + K_{HG} K_{HG_2} G_\text{free}^2
+1 + K_{HG} \cdot G_\text{free} + K_{HG} \cdot K_{HG_2} \cdot G_\text{free}^2
 }
 $$
 
@@ -111,9 +110,9 @@ with:
 
 $$
 \begin{align*}
-a &= K_{HG} K_{H_2G} \\
-b &= K_{HG} (2K_{H_2G} G_0 - K_{H_2G} H_0 + 1) \\
-c &= K_{HG}(G_0 - H_0) + 1 \\
+a &= K_{HG} \cdot K_{H_2G} \\
+b &= K_{HG} \cdot (2 \cdot K_{H_2G} \cdot G_0 - K_{H_2G} \cdot H_0 + 1) \\
+c &= K_{HG} \cdot (G_0 - H_0) + 1 \\
 d &= -H_0
 \end{align*}
 $$
@@ -124,10 +123,10 @@ $$
 
 $$
 \delta_\text{obs} = \frac{
-\delta_{\infty, \mathrm{HG}} \cdot G_0 K_{HG} H_\text{free} + 
-2 \cdot \delta_{\infty, \mathrm{H2G}} \cdot G_0 K_{HG} K_{H_2G} H_\text{free}^2
+\delta_{\infty, \mathrm{HG}} \cdot G_0 \cdot K_{HG} \cdot H_\text{free} + 
+2 \cdot \delta_{\infty, \mathrm{H2G}} \cdot G_0 \cdot K_{HG} \cdot K_{H_2G} \cdot H_\text{free}^2
 }{
-G_0 \cdot \left(1 + K_{HG} H_\text{free} + K_{HG} K_{H_2G} H_\text{free}^2\right)
+G_0 \cdot \left(1 + K_{HG} \cdot H_\text{free} + K_{HG} \cdot K_{H_2G} \cdot H_\text{free}^2\right)
 }
 $$
 
@@ -149,7 +148,7 @@ $$
 #### Quadratic equation for $H_\text{free}$
 
 $$
--2K_{H_2} H_\text{free}^2 - (K_{HG} G_0 + 1) H_\text{free} + H_0 = 0
+-2 \cdot K_{H_2} \cdot H_\text{free}^2 - (K_{HG} \cdot G_0 + 1) \cdot H_\text{free} + H_0 = 0
 $$
 
 **Note:** Calculation of $[H]$ does not always produce real positive roots during the optimization of the initial guess in the non-linear fit. Thus, a countermeasure was used: if no real positive root was found, the value was approximated as $[H] \approx 1 \cdot 10^{-10}$.
@@ -158,11 +157,11 @@ $$
 
 $$
 \delta_\text{obs} = \frac{
-\delta_{\infty, \mathrm{H2}} \cdot \frac{G_0}{1 + K_{HG} H_\text{free}} +
-\delta_{\infty, \mathrm{HG}} \cdot K_{HG} H_\text{free} G_0
+\delta_{\infty, \mathrm{H2}} \cdot \frac{G_0}{1 + K_{HG} \cdot H_\text{free}} +
+\delta_{\infty, \mathrm{HG}} \cdot K_{HG} \cdot H_\text{free} \cdot G_0
 }{
-\frac{G_0}{1 + K_{HG} H_\text{free}} +
-K_{HG} H_\text{free} G_0
+\frac{G_0}{1 + K_{HG} \cdot H_\text{free}} +
+K_{HG} \cdot H_\text{free} \cdot G_0
 }
 $$
 
@@ -184,30 +183,27 @@ $$
 
 #### Iterative solution
 
-Solve iteratively for $H_\text{free}$ and $G_\text{free}$ using:
-
 $$
-H_0 = H_\text{free} + 2 K_{H_2} H_\text{free}^2 + K_{HG} H_\text{free} G_\text{free} + 2 K_{H_2G} K_{H_2} H_\text{free}^2 G_\text{free}
+H_0 = H_\text{free} + 2 \cdot K_{H_2} \cdot H_\text{free}^2 + K_{HG} \cdot H_\text{free} \cdot G_\text{free} + 2 \cdot K_{H_2G} \cdot K_{H_2} \cdot H_\text{free}^2 \cdot G_\text{free}
 $$
 
 $$
-G_0 = G_\text{free} + K_{HG} H_\text{free} G_\text{free} + K_{H_2G} K_{H_2} H_\text{free}^2 G_\text{free}
+G_0 = G_\text{free} + K_{HG} \cdot H_\text{free} \cdot G_\text{free} + K_{H_2G} \cdot K_{H_2} \cdot H_\text{free}^2 \cdot G_\text{free}
 $$
 
-**Note:** Calculation of $[H]$ and $[H]$ does not always produce real positive roots during the optimization of the initial guess in the non-linear fit. Thus, a countermeasure was used: if no real positive root was found, the value was approximated as $[H] \approx 1 \cdot 10^{-10}$ and $[G] \approx 1 \cdot 10^{-10}$.
-
+**Note:** Calculation of $[H]$ and $[G]$ does not always produce real positive roots during the optimization of the initial guess in the non-linear fit. Thus, a countermeasure was used: if no real positive root was found, the value was approximated as $[H] \approx 1 \cdot 10^{-10}$ and $[G] \approx 1 \cdot 10^{-10}$.
 
 #### Observed shift
 
 $$
 \delta_\text{obs} = \frac{
-\delta_{\infty, \mathrm{H2}} \cdot K_{H_2} H_\text{free}^2 +
-\delta_{\infty, \mathrm{HG}} \cdot K_{HG} H_\text{free} G_\text{free} +
-\delta_{\infty, \mathrm{H2G}} \cdot K_{H_2G} K_{H_2} H_\text{free}^2 G_\text{free}
+\delta_{\infty, \mathrm{H2}} \cdot K_{H_2} \cdot H_\text{free}^2 +
+\delta_{\infty, \mathrm{HG}} \cdot K_{HG} \cdot H_\text{free} \cdot G_\text{free} +
+\delta_{\infty, \mathrm{H2G}} \cdot K_{H_2G} \cdot K_{H_2} \cdot H_\text{free}^2 \cdot G_\text{free}
 }{
-K_{H_2} H_\text{free}^2 +
-K_{HG} H_\text{free} G_\text{free} +
-K_{H_2G} K_{H_2} H_\text{free}^2 G_\text{free}
+K_{H_2} \cdot H_\text{free}^2 +
+K_{HG} \cdot H_\text{free} \cdot G_\text{free} +
+K_{H_2G} \cdot K_{H_2} \cdot H_\text{free}^2 \cdot G_\text{free}
 }
 $$
 
