@@ -1,157 +1,245 @@
-# Residual Diagnostics – Interpretation Guide
+# Residual Diagnostics
 
-This guide explains each diagnostic test used in residual analysis of NMR binding isotherms. It outlines what type of correlation or behavior each test detects and how to interpret the results.
-
----
-
-## Statistical Residual Tests
-
-### Ljung-Box Test
-
-**Type of Correlation**: Detects general autocorrelation (lag-based dependence) in residuals.
-
-**Description**: This test evaluates whether any group of autocorrelations at multiple lags is significantly different from zero. It is ideal for catching general patterns of dependency in residuals. A **p-value < 0.05** typically indicates significant autocorrelation, suggesting the model may not fully explain systematic trends in the data.
-
-**Interpretation**:  
-- **p < 0.05** → Autocorrelation present. Residuals may be structured.  
-- **p ≥ 0.05** → Residuals likely resemble white noise.
+BEAST provides a comprehensive suite of statistical diagnostics to evaluate the quality and validity of model fits. These diagnostics are systematically organized into three categories to help users understand model performance and identify potential issues.
 
 ---
 
-### Breusch-Godfrey Test
+## Overview
 
-**Type of Correlation**: Serial correlation in residuals across multiple lags.
+The residual diagnostics in BEAST are structured into three main categories:
 
-**Description**: Useful for detecting higher-order autocorrelation, especially in models where residuals may depend on more than just their immediate past value. A **low p-value** indicates correlated residuals and potential model misspecification.
+1. **Criteria** - Standard fit quality metrics
+2. **Core Tests** - Essential statistical tests for model validation
+3. **Optional Tests** - Advanced pattern detection and outlier analysis
 
-**Interpretation**:  
-- **p < 0.05** → Residuals likely exhibit correlation or non-uniform variance.  
-- **p ≥ 0.05** → Residuals are likely random.
-
----
-
-### White’s Test (Fallback)
-
-**Type of Correlation**: Heteroscedasticity (non-constant variance in residuals).
-
-**Description**: Though not a direct correlation test, White's test checks if residual variance depends on input variables, which can distort autocorrelation checks. It's used as a fallback if Breusch-Godfrey fails.
-
-**Interpretation**:  
-- **p < 0.05** → Residuals likely exhibit correlation or non-uniform variance.  
-- **p ≥ 0.05** → Residuals are likely random.
+Each diagnostic provides specific insights into different aspects of model performance, from basic goodness-of-fit to sophisticated pattern detection in residuals.
 
 ---
 
-### Ramsey RESET Test
+## Criteria
 
-**Type of Correlation**: Structural misspecification or omitted nonlinearities.
+These fundamental metrics assess the basic quality of model fits and provide standard comparison benchmarks.
 
-**Description**: The RESET test checks if the model misses key nonlinear terms or interactions. A failed test implies your model may be too simple and that nonlinear terms could improve the fit.
+### R² (Coefficient of Determination)
+**Range**: 0 to 1 | **Target**: > 0.98
 
-**Interpretation**:  
-- **p < 0.05** → Model may be mis-specified. Try a different form.  
-- **p ≥ 0.05** → No evidence of structural problems.
+**Description**: Measures the proportion of variance in the experimental data explained by the model. Higher values indicate better fit quality.
+
+**Interpretation**:
+- **> 0.98** → Excellent fit quality
+- **0.95-0.98** → Good fit, may be acceptable
+- **< 0.95** → Poor fit, model may be inadequate
+
+### RMSE (Root Mean Square Error)
+**Range**: 0 to ∞ | **Target**: Low
+
+**Description**: Measures the average magnitude of residuals in the same units as the experimental data. Lower values indicate better precision.
+
+**Interpretation**:
+- **Low values** → Good model precision
+- **High values** → Poor fit or high experimental noise
+
+### Weighted RMSE
+**Range**: 0 to ∞ | **Target**: Low
+
+**Description**: RMSE normalized by the global range of Δδ values across all datasets, enabling comparison across different experimental scales.
+
+**Interpretation**:
+- **Low values** → Good normalized fit quality
+- **High values** → Poor relative performance
+
+### AIC (Akaike Information Criterion)
+**Range**: −∞ to ∞ | **Target**: Low
+
+**Description**: Balances model fit quality against complexity (number of parameters). Used for comparing different models on the same dataset.
+
+**Interpretation**:
+- **Lower values** → Better model selection
+- **Higher values** → Overfitting or poor fit
+
+### BIC (Bayesian Information Criterion)
+**Range**: −∞ to ∞ | **Target**: Low
+
+**Description**: Similar to AIC but with stronger penalty for model complexity. More conservative than AIC for model selection.
+
+**Interpretation**:
+- **Lower values** → Better model selection (stricter than AIC)
+- **Higher values** → Model too complex or poor fit
 
 ---
 
-### Cook's Distance
+## Core Tests
 
-**Type of Correlation**: Influence of individual data points on the fit.
+Essential statistical tests that validate fundamental assumptions about residual behavior and model adequacy.
 
-**Description**: While not directly a correlation measure, Cook’s Distance indicates whether individual points unduly influence the regression. A high value (especially above `4/n`) suggests the point might be an outlier or leverage point skewing your fit.
+### Shapiro-Wilk (Normality Test)
+**Output**: Passed/Failed | **Target**: Passed
 
-**Interpretation**:  
-- **max > 4/n** → Outliers that may distort results.  
-- **max ≤ 4/n** → No problematic outliers.
+**Description**: Tests whether residuals follow a normal distribution, which is a key assumption for parameter confidence intervals and statistical inference.
 
----
+**What it detects**: Non-normal distributions, outliers, skewed residuals, heavy tails
 
-### Normality Check (Skewness/Kurtosis)
+**Interpretation**:
+- **Passed** → Residuals are normally distributed
+- **Failed** → Residuals may contain outliers, systematic bias, or heavy-tailed distributions
 
-**Type of Correlation**: Shape analysis of residual distribution.
+### Ljung-Box Test (Autocorrelation)
+**Range**: 0 to 1 (p-value) | **Target**: > 0.05
 
-**Description**: Evaluates whether residuals are normally distributed. Deviations in skewness or kurtosis can suggest the presence of systematic error, unmodeled structure, or outliers. The presence of heavy tails or asymmetry might reflect model mismatch or data preprocessing issues.
+**Description**: Detects general autocorrelation across multiple lags in residuals. Tests whether residuals are independent across the concentration range.
 
-**Interpretation**:  
-- **Skew ≈ 0, Kurtosis ≈ 0, Z-scores < 3** → Residuals likely normal.  
-- **Extreme values** → Residuals might have heavy tails or asymmetry.
+**What it detects**: Systematic trends, periodicities, temporal dependencies
 
----
+**Interpretation**:
+- **p ≥ 0.05** → Residuals appear independent (good)
+- **p < 0.05** → Autocorrelation present, model may miss systematic effects
 
-### Zero-Crossing Test
-**Type of structure tested**: Residual sign randomness.
+### Ramsey RESET Test (Model Misspecification)
+**Range**: 0 to 1 (p-value) | **Target**: > 0.05
 
-**Description**:  
-Compares number of sign changes to white noise benchmark.
+**Description**: Tests whether the model functional form is adequate or if important nonlinear terms are missing.
 
-**Interpretation**:  
-- **Similarity > 90%** → Likely random behavior.  
-- **Similarity < 80%** → Possible structural pattern.
+**What it detects**: Structural misspecification, omitted nonlinearities, wrong functional form
 
----
-
-## Composite Residual Correlation Test
-
-This test uses multiple sub-metrics to assess different aspects of non-random behavior:
+**Interpretation**:
+- **p ≥ 0.05** → No evidence of misspecification
+- **p < 0.05** → Model may be too simple, try different binding model
 
 ### Lag-1 Pearson Correlation
+**Range**: -1 to 1 | **Target**: < 0.35
 
-**Type of Correlation**: Linear autocorrelation between consecutive residuals.
+**Description**: Measures linear correlation between consecutive residuals. Detects first-order linear autocorrelation.
 
-**Description**: Captures first-order linear dependencies. If residual(i) tends to predict residual(i+1), this test detects it. Correlation coefficients > 0.3 suggest mild to strong linear autocorrelation.
+**What it detects**: Linear trends, systematic drift in residuals
 
-**Interpretation**:  
-- **|r| > 0.3** → Suggests autocorrelation.  
-- **|r| ≤ 0.3** → No strong linear correlation.
-
----
+**Interpretation**:
+- **|r| < 0.35** → No strong linear autocorrelation
+- **|r| ≥ 0.35** → Linear trend present in residuals
 
 ### Lag-1 Spearman Correlation
+**Range**: -1 to 1 | **Target**: < 0.35
 
-**Type of Correlation**: Monotonic, possibly nonlinear trend between consecutive residuals.
+**Description**: Measures monotonic (rank-order) correlation between consecutive residuals, capturing nonlinear but consistent trends.
 
-**Description**: Similar to Pearson, but captures rank-order monotonic relationships. Useful for identifying residual patterns that rise or fall in consistent order, even if not linear.
+**What it detects**: Monotonic trends, consistent directional patterns
 
-**Interpretation**:  
-- **|ρ| > 0.3** → Residuals likely non-random.  
-- **|ρ| ≤ 0.3** → Residuals appear independent.
+**Interpretation**:
+- **|ρ| < 0.35** → Residuals appear independent
+- **|ρ| ≥ 0.35** → Monotonic pattern detected
 
----
+### Rolling R² Analysis
+**Range**: 0 to 1 | **Target**: < 0.35
 
-### Spectral Energy Ratio
+**Description**: Computes R² for linear trends within sliding windows across residuals. High values indicate persistent local structure.
 
-**Type of Correlation**: Frequency-domain periodicity or slow-trend bias.
+**What it detects**: Local trends, segmented patterns, regional systematic errors
 
-**Description**: Measures how much of the residual energy is contained in low frequencies. High ratios (> 25%) indicate that the residuals contain slow-changing or periodic components — a sign of systematic modeling error.
-
-**Interpretation**:  
-- **> 25%** in low frequencies → Drift or trend present.  
-- **≤ 25%** → Residuals resemble white noise.
-
----
-
-### Rolling R²
-
-**Type of Correlation**: Local trend stability in residuals.
-
-**Description**: Computes the goodness-of-fit for a linear trend inside moving windows. High average R² (> 0.3) means consistent short-term linear patterns exist — the opposite of white noise.
-
-**Interpretation**:  
-- **Avg R² > 0.3** → Persistent pattern across segments.  
-- **≤ 0.3** → Segments appear random.
+**Interpretation**:
+- **< 0.35** → No persistent local patterns
+- **≥ 0.35** → Consistent local structure indicates model inadequacy
 
 ---
 
-### Runs Test Ratio
+## Optional Tests
 
-**Type of Correlation**: Sign change irregularity.
+Advanced diagnostics for detailed pattern detection, outlier identification, and sophisticated residual analysis.
 
-**Description**: Checks whether the residuals change sign too frequently or not enough compared to expected behavior. Too few or too many runs (sign changes) implies systematic non-randomness in residual polarity — potentially missed trends or oscillations.
+### Runs Test Ratio (Sign Clustering)
+**Range**: 0 to ~2.0 | **Target**: ≈ 1.0 (0.65-1.35)
 
-**Interpretation**:  
-- **< 0.7 or > 1.3** → Residuals exhibit clustering or over-alternation.  
-- **≈ 1.0** → Matches expected randomness.
+**Description**: Compares the number of sign changes in residuals to expected random behavior. Detects clustering of positive/negative residuals.
+
+**What it detects**: Sign clustering, systematic over/under-prediction regions, oscillatory patterns
+
+**Interpretation**:
+- **0.65-1.35** → Normal randomness in sign changes
+- **< 0.65** → Too few runs, residuals cluster by sign
+- **> 1.35** → Too many runs, excessive alternation
+
+### Zero-Crossing Similarity
+**Range**: 0 to 100% | **Target**: > 80%
+
+**Description**: Compares the zero-crossing behavior of residuals to simulated white noise. High similarity indicates random-like behavior.
+
+**What it detects**: Non-random fluctuation patterns, systematic deviations from noise-like behavior
+
+**Interpretation**:
+- **> 80%** → Residuals behave like white noise
+- **≤ 80%** → Systematic patterns present
+
+### Cook's Distance (Outlier Detection)
+**Range**: 0 to ∞ | **Target**: < 1.0
+
+**Description**: Identifies individual data points that exert excessive influence on the model fit. High values indicate potential outliers or leverage points.
+
+**What it detects**: Influential outliers, data points that disproportionately affect fit parameters
+
+**Interpretation**:
+- **< 1.0** → No problematic outliers
+- **≥ 1.0** → Outliers may be distorting the fit
+
+### Breusch-Godfrey Test
+**Range**: 0 to 1 (p-value) | **Target**: > 0.05
+
+**Description**: Tests for higher-order serial correlation in residuals across multiple lags. More sophisticated than simple lag-1 tests.
+
+**What it detects**: Complex autocorrelation patterns, higher-order dependencies
+
+**Interpretation**:
+- **p ≥ 0.05** → No evidence of serial correlation
+- **p < 0.05** → Higher-order autocorrelation detected
 
 ---
 
-Use these diagnostics together to interpret the quality and randomness of your residuals. High confidence in uncorrelated residuals strengthens the validity of model parameters.
+## Diagnostic Table Output
+
+BEAST presents these diagnostics in a structured table format for each model, organized by category:
+
+```
+=== Criteria ===
+Metric          Value    Acceptable Range    Interpretation
+R²              0.9923   > 0.98             OK - No significant issues detected
+RMSE            2.45     Low                Lower indicates better fit
+AIC             -45.2    Low                Used to compare model fit
+
+=== Core Tests ===
+Normality test  Passed   Passed             OK - No significant issues detected
+Ljung-Box p     0.234    > 0.05             OK - No significant issues detected
+RESET p         0.156    > 0.05             OK - No significant issues detected
+
+=== Optional Tests ===
+Cook's Distance 0.23     < 1.0              OK - No significant issues detected
+Run ratio       1.12     ≈ 1.0              OK - No significant issues detected
+```
+
+---
+
+## Best Practices
+
+### Interpreting Multiple Failed Tests
+- **Single failed test**: May indicate specific issue (e.g., one outlier, minor autocorrelation)
+- **Multiple failed tests**: Suggests fundamental model inadequacy or data quality issues
+- **Systematic patterns**: Consider different binding models or data preprocessing
+
+### Model Selection Guidelines
+1. **Start with criteria**: Ensure R² > 0.98 and reasonable RMSE
+2. **Check core tests**: All should pass for reliable parameter estimates
+3. **Review optional tests**: Help identify specific improvement areas
+4. **Compare models**: Use AIC/BIC for systematic model comparison
+
+### Common Diagnostic Patterns
+- **High autocorrelation + low R²**: Model missing binding mode or cooperative effects
+- **Failed normality + high Cook's Distance**: Outliers affecting fit
+- **High spectral ratio + failed runs test**: Systematic trend not captured by model
+- **Failed RESET + low R²**: Need more complex binding model
+
+---
+
+## Implementation Notes
+
+- Tests are automatically run for each model and dataset
+- Use `--skip_tests` flag to disable optional diagnostics for faster processing
+- All diagnostic results are saved in CSV output and logged for review
+- Failed tests are flagged in the summary for easy identification
+
+This comprehensive diagnostic suite ensures robust model validation and helps users make informed decisions about binding model selection and data quality.
