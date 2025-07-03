@@ -127,7 +127,7 @@ Essential statistical tests that validate fundamental assumptions about residual
 - **|ρ| < 0.35** → Residuals appear independent
 - **|ρ| ≥ 0.35** → Monotonic pattern detected
 
-### Rolling R² Analysis
+### Rolling window R² Analysis
 **Range**: 0 to 1 | **Target**: < 0.35
 
 **Description**: Computes R² for linear trends within sliding windows across residuals. High values indicate persistent local structure.
