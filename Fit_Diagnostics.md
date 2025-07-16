@@ -1,4 +1,4 @@
-# Residual Diagnostics
+# Fit Diagnostics
 
 BEAST provides a comprehensive suite of statistical diagnostics to evaluate the quality and validity of model fits. These diagnostics are systematically organized into three categories to help users understand model performance and identify potential issues.
 
@@ -6,7 +6,7 @@ BEAST provides a comprehensive suite of statistical diagnostics to evaluate the 
 
 ## Overview
 
-The residual diagnostics in BEAST are structured into three main categories:
+The fit diagnostics in BEAST are structured into three main categories:
 
 1. **Criteria** - Standard fit quality metrics
 2. **Core Tests** - Essential statistical tests for model validation
