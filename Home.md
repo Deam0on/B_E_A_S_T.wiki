@@ -9,7 +9,7 @@ Use the links below to navigate:
 ## Documentation Index
 
 - [Binding Models and Theory](Binding_Models_and_Theory)
-- [Residual Diagnostics](Residual_Diagnostics)
+- [Fit Diagnostics](Fit_Diagnostics)
 - [Configuration Guide](Configuration_Guide)
 - [Input Format and File Structure](Input_and_File_Structure)
 - [CLI Usage and Flags](CLI_Usage_and_Flags)
