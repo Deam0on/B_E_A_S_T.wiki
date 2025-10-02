@@ -12,6 +12,7 @@ Use the links below to navigate:
 
 - [Binding Models and Theory](Binding_Models_and_Theory)
 - [Fit Diagnostics](Fit_Diagnostics)
+- [Optimization and Uncertainty Estimation](Optimization-and-Uncertainty-Estimation)
 - [Configuration Guide](Configuration_Guide)
 - [Input Format and File Structure](Input_and_File_Structure)
 - [CLI Usage and Flags](CLI_Usage_and_Flags)
