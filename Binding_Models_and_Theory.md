@@ -388,10 +388,6 @@ This explains why:
 
 ---
 
-## References
-
-For detailed mathematical derivations, see:
-- [MODEL_PROOFS.md](../MODEL_PROOFS.md) - Complete step-by-step algebraic solutions
 
 ### Literature
 
@@ -407,9 +403,9 @@ For detailed mathematical derivations, see:
 
 ## Related Pages
 
-- [Configuration Guide](Configuration-Guide) - Customize model parameters and bounds
-- [Fit Diagnostics](Fit-Diagnostics) - Evaluate model quality
-- [Input Format and File Structure](Input-Format-and-File-Structure) - Prepare your data
+- [Configuration Guide](Configuration_Guide) - Customize model parameters and bounds
+- [Fit Diagnostics](Fit_Diagnostics) - Evaluate model quality
+- [Input Format and File Structure](Input_and_File_Structure) - Prepare your data
 
 ---
 
