@@ -164,15 +164,15 @@ python binding_analysis/binding_analysis_tool.py \
   --output_dir /path/to/my/results
 ```
 
-See [CLI Usage and Flags](CLI-Usage-and-Flags) for more options.
+See [CLI Usage and Flags](CLI_Usage_and_Flags) for more options.
 
 ---
 
 ## Related Pages
 
-- [Configuration Guide](Configuration-Guide) - Customize analysis parameters
-- [CLI Usage and Flags](CLI-Usage-and-Flags) - Command-line options
-- [Binding Models and Theory](Binding-Models-and-Theory) - Model descriptions
+- [Configuration Guide](Configuration_Guide) - Customize analysis parameters
+- [CLI Usage and Flags](CLI_Usage_and_Flags) - Command-line options
+- [Binding Models and Theory](Binding_Models_and_Theory) - Model descriptions
 
 ---
 
