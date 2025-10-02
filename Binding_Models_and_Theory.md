@@ -2,7 +2,7 @@
 
 This page documents the mathematical foundation and thermodynamic models used in BEAST. Each model represents a different chemical equilibrium scenario commonly encountered in NMR titration studies of host-guest systems.
 
-For complete mathematical derivations, see [MODEL_PROOFS.md](../MODEL_PROOFS.md) in the repository.
+For complete mathematical derivations, see [MODEL_PROOFS.md](https://github.com/Deam0on/B_E_A_S_T/blob/master/MODEL_PROOFS.md) in the repository.
 
 ---
 
