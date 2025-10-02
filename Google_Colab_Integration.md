@@ -684,10 +684,10 @@ print(f"R² = {best_model['R2']:.4f}")
 
 ## Related Pages
 
-- [CLI Usage and Flags](CLI-Usage-and-Flags) - Command-line reference
-- [Input Format and File Structure](Input-Format-and-File-Structure) - CSV requirements
-- [Configuration Guide](Configuration-Guide) - Customize analysis
-- [Binding Models and Theory](Binding-Models-and-Theory) - Understand the models
+- [CLI Usage and Flags](CLI_Usage_and_Flags) - Command-line reference
+- [Input Format and File Structure](Input_and_File_Structure) - CSV requirements
+- [Configuration Guide](Configuration_Guide) - Customize analysis
+- [Binding Models and Theory](Binding_Models_and_Theory) - Understand the models
 
 ---
 
