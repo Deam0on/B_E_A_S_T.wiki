@@ -1,8 +1,10 @@
-# Binding Isotherm Analysis Wiki
+# BEAST Wiki
 
-Welcome to the wiki for the **Binding Isotherm Analysis Tool**.
+### (**B**)inding (**E**)valuation and (**A**)nalysis (**S**)oftware (**T**)ool
 
-This tool fits NMR titration data to various thermodynamic binding models. It also provides residual diagnostics, model comparison metrics, and publication-ready outputs.
+BEAST is a Python-based tool for analyzing host-guest binding equilibria from NMR titration data. It automates model fitting, performs comprehensive statistical diagnostics, and generates publication-ready outputs.
+
+---
 
 Use the links below to navigate:
 
