@@ -695,9 +695,9 @@ output:
 
 ## Related Pages
 
-- [CLI Usage and Flags](CLI-Usage-and-Flags) - Command-line options
-- [Binding Models and Theory](Binding-Models-and-Theory) - Understand parameter meanings
-- [Fit Diagnostics](Fit-Diagnostics) - Diagnostic threshold interpretation
+- [CLI Usage and Flags](CLI_Usage_and_Flags) - Command-line options
+- [Binding Models and Theory](Binding_Models_and_Theory) - Understand parameter meanings
+- [Fit Diagnostics](Fit_Diagnostics) - Diagnostic threshold interpretation
 
 ---
 
