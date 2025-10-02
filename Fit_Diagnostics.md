@@ -623,9 +623,9 @@ Each analysis produces:
 
 ## Related Pages
 
-- [Binding Models and Theory](Binding-Models-and-Theory) - Understand model equations
-- [Configuration Guide](Configuration-Guide) - Customize diagnostic thresholds
-- [Input Format and File Structure](Input-Format-and-File-Structure) - Prepare quality data
+- [Binding Models and Theory](Binding_Models_and_Theory) - Understand model equations
+- [Configuration Guide](Configuration_Guide) - Customize diagnostic thresholds
+- [Input Format and File Structure](Input_and_File_Structure) - Prepare quality data
 
 ---
 
