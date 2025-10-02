@@ -117,7 +117,7 @@ python binding_analysis/binding_analysis_tool.py --config configs/publication.ya
 **Notes**:
 - Config file must be valid YAML format
 - Invalid config will generate error messages
-- See [Configuration Guide](Configuration-Guide) for config file structure
+- See [Configuration Guide](Configuration_Guide) for config file structure
 
 ---
 
@@ -594,9 +594,9 @@ python binding_analysis/binding_analysis_tool.py --version
 
 ## Related Pages
 
-- [Configuration Guide](Configuration-Guide) - Detailed config file options
-- [Input Format and File Structure](Input-Format-and-File-Structure) - CSV format requirements
-- [Google Colab Integration](Google-Colab-Integration) - Web-based usage
+- [Configuration Guide](Configuration_Guide) - Detailed config file options
+- [Input Format and File Structure](Input_and_File_Structure) - CSV format requirements
+- [Google Colab Integration](Google_Colab_Integration) - Web-based usage
 
 ---
 
