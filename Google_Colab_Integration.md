@@ -428,49 +428,6 @@ display(Image(filename='results/your_file_plot.png'))
 
 ---
 
-## Colab Tips and Tricks
-
-### Keyboard Shortcuts
-
-- **Run cell**: `Shift + Enter`
-- **Insert cell above**: `Ctrl/Cmd + M, A`
-- **Insert cell below**: `Ctrl/Cmd + M, B`
-- **Delete cell**: `Ctrl/Cmd + M, D`
-- **Comment code**: `Ctrl/Cmd + /`
-- **Show shortcuts**: `Ctrl/Cmd + M, H`
-
----
-
-### Runtime Management
-
-**Check available resources**:
-```python
-# Cell: Check RAM and disk
-!free -h  # RAM usage
-!df -h    # Disk usage
-```
-
-**Upgrade to Colab Pro** (optional, paid):
-- More RAM (up to 50GB vs 12GB)
-- Longer runtimes (24h vs 12h)
-- Faster GPUs (not needed for BEAST)
-- Background execution
-
----
-
-### Save Notebook to GitHub
-
-```python
-# File → Save a copy in GitHub
-# Specify: Deam0on/B_E_A_S_T/main/my_analysis.ipynb
-```
-
-**Benefits**:
-- Version control
-- Share with collaborators
-- Preserve analysis workflow
-
----
 
 ## Example Notebooks
 
