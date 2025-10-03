@@ -1,6 +1,6 @@
-# Optimization and Uncertainty Estimation
+# Optimization and Deviations Estimation
 
-This page provides detailed technical documentation of BEAST's core algorithms for parameter optimization and uncertainty estimation. These methods ensure reliable parameter estimates and statistically valid confidence intervals.
+This page provides detailed technical documentation of BEAST's core algorithms for parameter optimization and deviations estimation. These methods ensure reliable parameter estimates and statistically valid confidence intervals.
 
 ---
 
@@ -11,7 +11,7 @@ BEAST employs a multi-stage optimization strategy:
 1. **Smart Initial Guess Generation** - Data-driven parameter estimation
 2. **Adaptive Grid Search** - Multi-scale exploration of parameter space
 3. **Nonlinear Least Squares Fitting** - Final optimization with `scipy.optimize.curve_fit`
-4. **Covariance Matrix Calculation** - Uncertainty quantification via Jacobian estimation
+4. **Covariance Matrix Calculation** - Deviations quantification via Jacobian estimation
 
 ---
 
@@ -322,11 +322,11 @@ $$\mathbf{J} = \begin{bmatrix}
 
 ---
 
-## Uncertainty Estimation
+## Deviations Estimation
 
 ### Covariance Matrix
 
-The parameter covariance matrix quantifies uncertainty and correlation between fitted parameters.
+The parameter covariance matrix quantifies deviations and correlation between fitted parameters.
 
 **Calculation:**
 
@@ -359,7 +359,7 @@ This quantifies how sensitive the model is to each parameter.
 
 Obtained via LU decomposition or Cholesky factorization for numerical stability.
 
-**Implementation:** `scipy.optimize.curve_fit` returns the covariance matrix directly as its second output. BEAST extracts this matrix and uses it for all uncertainty calculations.
+**Implementation:** `scipy.optimize.curve_fit` returns the covariance matrix directly as its second output. BEAST extracts this matrix and uses it for all deviations calculations.
 
 **Example (1:1 model):**
 
@@ -419,7 +419,7 @@ SE(d_inf) = √0.000083 = 0.009 Hz
 - $K = 1950 \pm 34$ M⁻¹
 - $d_{inf} = 40.0 \pm 0.9$ Hz
 
-**Implementation note:** BEAST rounds the uncertainty to appropriate significant figures and propagates this precision to the parameter value.
+**Implementation note:** BEAST rounds the deviations to appropriate significant figures and propagates this precision to the parameter value.
 
 ---
 
@@ -499,7 +499,7 @@ BEAST validates these assumptions via diagnostic tests (see [Fit Diagnostics](Fi
 - **Autocorrelation** → Ljung-Box test fails; standard errors underestimated
 - **Model misspecification** → RESET test fails; all statistics unreliable (try different model)
 
-**Diagnostic test results inform uncertainty interpretation:** If core diagnostic tests fail, BEAST flags the fit as potentially problematic, indicating that reported uncertainties should be interpreted with caution.
+**Diagnostic test results inform deviations interpretation:** If core diagnostic tests fail, BEAST flags the fit as potentially problematic, indicating that reported uncertainties should be interpreted with caution.
 
 ---
 
@@ -591,7 +591,7 @@ def enhanced_curve_fit(model_func, H0, d_delta_exp, initial_guess, bounds):
 
 ---
 
-**Uncertainty extraction:**
+**Deviations extraction:**
 ```python
 # File: binding_analysis/analysis.py (within fit_model function)
 
