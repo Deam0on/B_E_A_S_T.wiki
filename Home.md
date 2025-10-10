@@ -10,7 +10,7 @@ Use the links below to navigate:
 
 ## Documentation Index
 
-- [Binding Models and Theory](Binding_Models_and_Theory)
+- [Binding Models and Theory](Binding-Models-and-Theory)
 - [Fit Diagnostics](Fit_Diagnostics)
 - [Optimization and Deviations Estimation](Optimization-and-Deviations-Estimation)
 - [Configuration Guide](Configuration_Guide)
